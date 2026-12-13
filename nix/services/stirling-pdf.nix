@@ -2,7 +2,8 @@
 
 {
   # Stirling PDF, reached through Caddy at https://stirling-pdf.home.arpa.
-  # The desktop app on Lenovo and Acer connects to it in self-hosted mode.
+  # Lenovo and Acer use it in the browser rather than the desktop app,
+  # which built the whole app from source on every nixpkgs update.
   flake.nixosModules.stirlingPdf =
     { pkgs, ... }:
     {

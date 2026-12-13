@@ -90,9 +90,6 @@
     pkgs.nerd-fonts.jetbrains-mono
     pkgs.nerd-fonts.symbols-only
     pkgs.symbola
-    # Two of its integration tests (EnterpriseProcessingHttpIntegrationTest)
-    # time out in the sandbox and it isn't in the binary cache, so skip them.
-    (pkgs.stirling-pdf-desktop.overrideAttrs { doCheck = false; })
     pkgs.zathura
   ];
 
