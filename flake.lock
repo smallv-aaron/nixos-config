@@ -48,6 +48,26 @@
         "type": "github"
       }
     },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796912355,
+        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
+      }
+    },
     "elephant-goldfish-model": {
       "flake": false,
       "locked": {
@@ -272,6 +292,7 @@
         "claude-elixir-phoenix": "claude-elixir-phoenix",
         "claude-marketplace-elixir": "claude-marketplace-elixir",
         "claude-plugins-official": "claude-plugins-official",
+        "disko": "disko",
         "elephant-goldfish-model": "elephant-goldfish-model",
         "flake-parts": "flake-parts",
         "hallmark": "hallmark",

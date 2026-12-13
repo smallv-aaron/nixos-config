@@ -27,6 +27,8 @@
         {
           networking.hostName = "beelink";
 
+          my.elsewhere.host = "elsewhere.home.arpa";
+
           my.lan = {
             address = "192.168.68.133";
             subnet = "192.168.68.0/24";

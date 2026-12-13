@@ -1,8 +1,9 @@
 { ... }:
 
 {
-  # ELSEWHERE (Phoenix/Ash), reached through Caddy at
-  # https://elsewhere.home.arpa. Releases are built here from
+  # ELSEWHERE (Phoenix/Ash), reached through Caddy at `my.elsewhere.host`:
+  # https://elsewhere.home.arpa on beelink, https://smallv.fyi on the VPS.
+  # Each host adds its own Caddy site for it. Releases are built here from
   # ~/Projects/elsewhere with `elsewhere-deploy`; see that project's
   # docs/deployment.md.
   #
@@ -13,8 +14,14 @@
   # The database is a copy of the content inside the release (each start
   # syncs it), so it is not backed up: an older release restores its own.
   flake.nixosModules.elsewhere =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
+      cfg = config.my.elsewhere;
       user = "elsewhere";
       root = "/srv/elsewhere";
       stateDir = "/var/lib/elsewhere";
@@ -22,8 +29,8 @@
 
       envFile = pkgs.writeText "elsewhere.env" ''
         DATABASE_URL=ecto://${user}@localhost/${user}?socket_dir=/run/postgresql
-        PHX_HOST=elsewhere.home.arpa
-        PORT=4001
+        PHX_HOST=${cfg.host}
+        PORT=${toString cfg.port}
         RELEASE_TMP=${stateDir}/tmp
         LANG=C.UTF-8
       '';
@@ -109,76 +116,104 @@
       '';
     in
     {
-      users.users.${user} = {
-        isSystemUser = true;
-        group = user;
-      };
-      users.groups.${user} = { };
-
-      # The app logs in over the local socket as its own system user (peer
-      # authentication), so there is no database password.
-      services.postgresql = {
-        enable = true;
-        ensureDatabases = [ user ];
-        ensureUsers = [
-          {
-            name = user;
-            ensureDBOwnership = true;
-          }
-        ];
+      options.my.elsewhere = {
+        host = lib.mkOption {
+          type = lib.types.str;
+          example = "smallv.fyi";
+          description = "The site's host name: its feeds, canonical links and the only origin LiveView accepts.";
+        };
+        port = lib.mkOption {
+          type = lib.types.port;
+          default = 4001;
+          description = "The local port Caddy forwards to.";
+        };
       };
 
-      systemd.tmpfiles.settings."10-elsewhere" =
-        let
-          smallvDir = {
-            d = {
-              user = "smallv";
-              group = "users";
-              mode = "0755";
-            };
-          };
-        in
-        {
-          ${root} = smallvDir;
-          "${root}/releases" = smallvDir;
+      config = {
+        users.users.${user} = {
+          isSystemUser = true;
+          group = user;
+        };
+        users.groups.${user} = { };
+
+        # The app logs in over the local socket as its own system user (peer
+        # authentication), so there is no database password.
+        services.postgresql = {
+          enable = true;
+          ensureDatabases = [ user ];
+          ensureUsers = [
+            {
+              name = user;
+              ensureDBOwnership = true;
+            }
+          ];
         };
 
-      environment.systemPackages = [
-        admin
-        deploy
-      ];
+        systemd.tmpfiles.settings."10-elsewhere" =
+          let
+            smallvDir = {
+              d = {
+                user = "smallv";
+                group = "users";
+                mode = "0755";
+              };
+            };
+          in
+          {
+            ${root} = smallvDir;
+            "${root}/releases" = smallvDir;
+          };
 
-      systemd.services.elsewhere = {
-        description = "ELSEWHERE";
-        wantedBy = [ "multi-user.target" ];
-        requires = [ "postgresql.service" ];
-        after = [
-          "network.target"
-          "postgresql.service"
+        environment.systemPackages = [
+          admin
+          deploy
         ];
-        # Nothing to run until the first deploy.
-        unitConfig.ConditionPathExists = "${root}/current/bin/server";
 
-        serviceConfig = {
-          User = user;
-          Group = user;
-          EnvironmentFile = envFile;
-          StateDirectory = "elsewhere elsewhere/tmp";
-          StateDirectoryMode = "0700";
-          WorkingDirectory = stateDir;
-          # Migrations, then this release's content, before the code starts.
-          ExecStartPre = [
-            "${run} migrate"
-            "${run} sync"
+        # `elsewhere-deploy` restarts the service without a password prompt.
+        security.sudo.extraRules = [
+          {
+            users = [ "smallv" ];
+            commands = [
+              {
+                command = "/run/current-system/sw/bin/systemctl restart elsewhere";
+                options = [ "NOPASSWD" ];
+              }
+            ];
+          }
+        ];
+
+        systemd.services.elsewhere = {
+          description = "ELSEWHERE";
+          wantedBy = [ "multi-user.target" ];
+          requires = [ "postgresql.service" ];
+          after = [
+            "network.target"
+            "postgresql.service"
           ];
-          ExecStart = "${run} server";
-          Restart = "on-failure";
-          RestartSec = 5;
+          # Nothing to run until the first deploy.
+          unitConfig.ConditionPathExists = "${root}/current/bin/server";
 
-          NoNewPrivileges = true;
-          PrivateTmp = true;
-          ProtectHome = true;
-          ProtectSystem = "strict";
+          serviceConfig = {
+            User = user;
+            Group = user;
+            EnvironmentFile = envFile;
+            StateDirectory = "elsewhere elsewhere/tmp";
+            StateDirectoryMode = "0700";
+            WorkingDirectory = stateDir;
+            # Migrations, then this release's content, before the code starts.
+            ExecStartPre = [
+              "${run} migrate"
+              "${run} sync"
+            ];
+            ExecStart = "${run} server";
+            Restart = "on-failure";
+            RestartSec = 5;
+
+            NoNewPrivileges = true;
+            PrivateTmp = true;
+            ProtectHome = true;
+            ProtectSystem = "strict";
+          };
         };
       };
     };
