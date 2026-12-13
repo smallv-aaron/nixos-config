@@ -2,8 +2,8 @@
 
 {
   # ELSEWHERE (Phoenix/Ash), reached through Caddy at `my.elsewhere.host`:
-  # https://elsewhere.home.arpa on beelink, https://smallv.fyi on the VPS.
-  # Each host adds its own Caddy site for it. Releases are built here from
+  # https://smallv.fyi, served from beelink through a Cloudflare Tunnel
+  # (elsewhere-tunnel.nix); the vps host can serve it instead. Releases are built here from
   # ~/Projects/elsewhere with `elsewhere-deploy`; see that project's
   # docs/deployment.md.
   #

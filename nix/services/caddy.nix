@@ -17,10 +17,18 @@
             reverse_proxy 127.0.0.1:3000
           }
 
+          # ELSEWHERE is public at smallv.fyi (elsewhere-tunnel.nix); its old
+          # LAN name sends visitors there.
           elsewhere.home.arpa {
             bind ${lan}
             tls internal
-            reverse_proxy 127.0.0.1:4001
+            redir https://smallv.fyi{uri} permanent
+          }
+
+          # The tunnel sends www.smallv.fyi here, to land on the bare domain.
+          http://www.smallv.fyi:8088 {
+            bind 127.0.0.1
+            redir https://smallv.fyi{uri} permanent
           }
 
           homepage.home.arpa {

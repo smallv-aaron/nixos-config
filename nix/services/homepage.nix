@@ -208,8 +208,8 @@
             {
               "ELSEWHERE" = {
                 icon = "mdi-web";
-                href = "https://elsewhere.home.arpa";
-                description = "Personal site (LAN preview)";
+                href = "https://smallv.fyi";
+                description = "Personal site";
               };
             }
           ];

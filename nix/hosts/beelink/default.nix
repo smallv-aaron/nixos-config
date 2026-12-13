@@ -13,6 +13,7 @@
       adguardhome
       caddy
       elsewhere
+      elsewhereTunnel
       homepage
       immich
       jellyfin
@@ -27,7 +28,9 @@
         {
           networking.hostName = "beelink";
 
-          my.elsewhere.host = "elsewhere.home.arpa";
+          # Public at smallv.fyi through the Cloudflare Tunnel; the LAN name
+          # redirects there (caddy.nix).
+          my.elsewhere.host = "smallv.fyi";
 
           my.lan = {
             address = "192.168.68.133";
