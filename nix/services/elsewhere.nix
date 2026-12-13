@@ -18,7 +18,7 @@
       user = "elsewhere";
       root = "/srv/elsewhere";
       stateDir = "/var/lib/elsewhere";
-      repo = "git@github.com:Rope-a-dope/elsewhere.git";
+      repo = "git@github.com:smallv-aaron/elsewhere.git";
 
       envFile = pkgs.writeText "elsewhere.env" ''
         DATABASE_URL=ecto://${user}@localhost/${user}?socket_dir=/run/postgresql
