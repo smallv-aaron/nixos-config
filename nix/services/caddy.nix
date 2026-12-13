@@ -17,6 +17,12 @@
             reverse_proxy 127.0.0.1:3000
           }
 
+          elsewhere.home.arpa {
+            bind ${lan}
+            tls internal
+            reverse_proxy 127.0.0.1:4001
+          }
+
           homepage.home.arpa {
             bind ${lan}
             tls internal
@@ -35,11 +41,6 @@
             reverse_proxy 127.0.0.1:8096
           }
 
-          outside-inside.home.arpa {
-            bind ${lan}
-            tls internal
-            reverse_proxy 127.0.0.1:4000
-          }
 
           paperless.home.arpa {
             bind ${lan}

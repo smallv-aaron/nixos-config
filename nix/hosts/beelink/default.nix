@@ -12,10 +12,10 @@
 
       adguardhome
       caddy
+      elsewhere
       homepage
       immich
       jellyfin
-      outsideInside
       paperless
       postgresql
       qbittorrent

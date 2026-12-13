@@ -206,9 +206,9 @@
               };
             }
             {
-              "outside_inside" = {
+              "ELSEWHERE" = {
                 icon = "mdi-web";
-                href = "https://outside-inside.home.arpa";
+                href = "https://elsewhere.home.arpa";
                 description = "Personal site (LAN preview)";
               };
             }

@@ -19,14 +19,11 @@
         "/var/lib/paperless"
         "/var/lib/paperless-backup"
         "/var/lib/jellyfin"
-        "/srv/outside_inside/media"
-        "/var/lib/outside_inside-backup"
       ];
 
       backupPrepareCommand = ''
         install -d -o postgres -g postgres -m 0700 /var/lib/immich-backup
         install -d -o postgres -g postgres -m 0700 /var/lib/paperless-backup
-        install -d -o postgres -g postgres -m 0700 /var/lib/outside_inside-backup
 
         runuser -u postgres -- pg_dump \
           --format=custom \
@@ -38,11 +35,6 @@
           paperless \
           --file=/var/lib/paperless-backup/paperless.dump
 
-        runuser -u postgres -- pg_dump \
-          --format=custom \
-          outside_inside \
-          --file=/var/lib/outside_inside-backup/outside_inside.dump
-
         runuser -u postgres -- pg_dumpall \
           --globals-only \
           --file=/var/lib/immich-backup/globals.sql
@@ -52,7 +44,6 @@
         rm -f /var/lib/immich-backup/immich.dump
         rm -f /var/lib/immich-backup/globals.sql
         rm -f /var/lib/paperless-backup/paperless.dump
-        rm -f /var/lib/outside_inside-backup/outside_inside.dump
       '';
 
       timerConfig = {
