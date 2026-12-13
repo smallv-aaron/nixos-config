@@ -86,3 +86,6 @@
 (add-to-list 'auto-mode-alist '("\\.heex\\'" . heex-ts-mode))
 (after! lsp-elixir
   (setq lsp-elixir-server-command '("elixir-ls")))
+(after! org-re-reveal
+  (setq org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@6"
+        org-re-reveal-revealjs-version "6"))
