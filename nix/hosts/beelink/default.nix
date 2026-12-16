@@ -18,6 +18,7 @@
       immich
       jellyfin
       paperless
+      postiz
       postgresql
       qbittorrent
       restic

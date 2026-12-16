@@ -56,6 +56,17 @@
             reverse_proxy 127.0.0.1:28981
           }
 
+          # Postiz is public through the tunnel (postiz.nix), which caps an
+          # upload at 100 MB. At home and on the tailnet, an AdGuard rewrite
+          # (set in its UI) points postiz.smallv.fyi here instead, so uploads
+          # skip Cloudflare. The internal CA is trusted by the desktops
+          # (local-ca.nix).
+          postiz.smallv.fyi {
+            bind ${lan}
+            tls internal
+            reverse_proxy 127.0.0.1:4007
+          }
+
           qbittorrent.home.arpa {
             bind ${lan}
             tls internal

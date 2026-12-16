@@ -7,7 +7,7 @@
   # HTTPS and passes requests here with X-Forwarded-Proto: https.
   #
   # The tunnel `elsewhere` was created with `cloudflared tunnel create` and its
-  # DNS records (smallv.fyi, www.smallv.fyi) with `cloudflared tunnel route
+  # DNS records (smallv.fyi, www.smallv.fyi, postiz.smallv.fyi) with `cloudflared tunnel route
   # dns`. Its credentials are in secrets/cloudflared.yaml.
   flake.nixosModules.elsewhereTunnel =
     { config, ... }:
@@ -28,6 +28,8 @@
             "smallv.fyi" = "http://127.0.0.1:${toString config.my.elsewhere.port}";
             # A Caddy site that redirects to the bare domain (caddy.nix).
             "www.smallv.fyi" = "http://127.0.0.1:8088";
+            # Postiz (postiz.nix).
+            "postiz.smallv.fyi" = "http://127.0.0.1:4007";
           };
           default = "http_status:404";
         };

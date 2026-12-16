@@ -206,6 +206,13 @@
               };
             }
             {
+              Postiz = {
+                icon = "mdi-calendar-clock";
+                href = "https://postiz.smallv.fyi";
+                description = "Social media scheduling";
+              };
+            }
+            {
               "ELSEWHERE" = {
                 icon = "mdi-web";
                 href = "https://smallv.fyi";
