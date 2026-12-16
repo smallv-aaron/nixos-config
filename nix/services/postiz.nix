@@ -7,9 +7,10 @@
   # (Instagram, TikTok) fetch the media to publish from Postiz's own URL.
   #
   # Postiz is not in nixpkgs, so it runs from the upstream images on a podman
-  # network, after gitroomhq/postiz-docker-compose, with two changes: one
-  # Postgres holds both the Postiz and the Temporal databases, and Temporal
-  # keeps its visibility store in Postgres rather than Elasticsearch.
+  # network, after gitroomhq/postiz-docker-compose, except that one Postgres
+  # holds both the Postiz and the Temporal databases. Temporal's visibility
+  # store must stay in Elasticsearch: in Postgres it allows only 3 Text
+  # search attributes, and Postiz registers more, so its backend won't start.
   #
   # Registration closes after the first account (DISABLE_REGISTRATION), so
   # sign up once right after deploying. Social platform keys (YOUTUBE_*,
@@ -88,17 +89,39 @@
           volumes = [ "${root}/redis:/data" ];
         };
 
-        # Creates its databases (temporal, temporal_visibility) on first start.
+        # Temporal's visibility index only, rebuilt by Temporal, so it is kept
+        # in a podman volume and not backed up.
+        postiz-elasticsearch = {
+          image = "docker.io/library/elasticsearch:7.17.27";
+          networks = [ network ];
+          environment = {
+            "discovery.type" = "single-node";
+            ES_JAVA_OPTS = "-Xms256m -Xmx256m";
+            "xpack.security.enabled" = "false";
+            "cluster.routing.allocation.disk.threshold_enabled" = "true";
+            "cluster.routing.allocation.disk.watermark.low" = "512mb";
+            "cluster.routing.allocation.disk.watermark.high" = "256mb";
+            "cluster.routing.allocation.disk.watermark.flood_stage" = "128mb";
+          };
+          volumes = [ "postiz-elasticsearch:/usr/share/elasticsearch/data" ];
+        };
+
+        # Creates its databases and index on first start.
         postiz-temporal = {
           image = "docker.io/temporalio/auto-setup:1.28.1";
           networks = [ network ];
-          dependsOn = [ "postiz-postgres" ];
+          dependsOn = [
+            "postiz-postgres"
+            "postiz-elasticsearch"
+          ];
           environment = {
             DB = "postgres12";
             DB_PORT = "5432";
             POSTGRES_USER = "postiz";
             POSTGRES_SEEDS = "postiz-postgres";
-            ENABLE_ES = "false";
+            ENABLE_ES = "true";
+            ES_SEEDS = "postiz-elasticsearch";
+            ES_VERSION = "v7";
             TEMPORAL_NAMESPACE = "default";
             DYNAMIC_CONFIG_FILE_PATH = "config/dynamicconfig/development-sql.yaml";
           };
@@ -162,6 +185,7 @@
           [
             "podman-postiz-postgres"
             "podman-postiz-redis"
+            "podman-postiz-elasticsearch"
             "podman-postiz-temporal"
             "podman-postiz"
           ]
