@@ -55,7 +55,10 @@
         # POSTGRES_PWD=..., the same password, for Temporal.
         "postiz-temporal-env" = secret "temporal-env";
         # JWT_SECRET, ENCRYPTION_KEY and DATABASE_URL (with the password).
-        "postiz-env" = secret "postiz-env";
+        # Platform keys are added here too; Postiz restarts to read them.
+        "postiz-env" = secret "postiz-env" // {
+          restartUnits = [ "podman-postiz.service" ];
+        };
       };
 
       systemd.tmpfiles.settings."10-postiz" =
