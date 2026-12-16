@@ -71,6 +71,10 @@
     # pins an Electron release from it.
     voicestudio.url = "github:debpalash/VoiceStudio";
 
+    # Kinoklip video editor (Acer). Keeps its own nixpkgs: the package is
+    # built against its nixpkgs-unstable Qt 6 and FFmpeg.
+    kinoklip.url = "github:SeniorMatt/kinoklip/v1.17.2";
+
     voxtype = {
       url = "github:peteonrails/voxtype/v1.2.1";
       inputs.nixpkgs.follows = "nixpkgs";

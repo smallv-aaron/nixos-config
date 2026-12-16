@@ -18,10 +18,12 @@
           my.sshFrom = [ "lenovo" ];
 
           # YouTube video production: screen recording, editing, media
-          # conversion, graphics, and VoiceStudio for voice (TTS/dictation).
+          # conversion, graphics, VoiceStudio for voice (TTS/dictation), and
+          # Kinoklip as a second editor.
           programs.obs-studio.enable = true;
           environment.systemPackages = [
             pkgs.kdePackages.kdenlive
+            inputs.kinoklip.packages.${pkgs.stdenv.hostPlatform.system}.default
             pkgs.ffmpeg
             pkgs.inkscape
             inputs.voicestudio.packages.${pkgs.stdenv.hostPlatform.system}.default
