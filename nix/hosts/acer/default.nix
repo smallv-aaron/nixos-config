@@ -63,6 +63,17 @@
                 zlib
                 stdenv.cc.cc.lib
               ];
+            # The uploaders that launch channel "chrome" (WeChat Channels,
+            # Facebook, Instagram, Zhihu, ...) want Google Chrome, which
+            # plays H.264 unlike Chromium, at its usual path.
+            extraBwrapArgs = [
+              "--ro-bind"
+              "${pkgs.runCommand "sau-chrome" { } ''
+                mkdir $out
+                ln -s ${pkgs.google-chrome}/bin/google-chrome-stable $out/chrome
+              ''}"
+              "/opt/google/chrome"
+            ];
             # uv uses the env's Python 3.12, not one it downloads.
             profile = ''
               export UV_PYTHON_DOWNLOADS=never
