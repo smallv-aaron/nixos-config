@@ -67,12 +67,17 @@
             root
             "${root}/postgres"
             "${root}/redis"
-            "${root}/uploads"
             "${root}/config"
           ]
           (_: {
             d.mode = "0700";
-          });
+          })
+        // {
+          # The container's nginx serves /uploads as an unprivileged user, so
+          # it must be able to read it; the host's users are still kept out
+          # by ${root}, which stays 0700.
+          "${root}/uploads".d.mode = "0755";
+        };
 
       virtualisation.oci-containers.containers = {
         postiz-postgres = {
