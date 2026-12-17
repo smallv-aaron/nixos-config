@@ -143,6 +143,16 @@
             "postiz-temporal"
           ];
           ports = [ "127.0.0.1:${toString port}:5000" ];
+          # Postiz fetches its own media from https://${host}/uploads before
+          # publishing it, through an SSRF guard that refuses private IPs. The
+          # host's resolver (MagicDNS, then AdGuard) answers ${host} with the
+          # LAN address, so the container asks public DNS for names outside
+          # its podman network instead, and reaches the media through
+          # Cloudflare like the platforms do.
+          extraOptions = [
+            "--dns=1.1.1.1"
+            "--dns=1.0.0.1"
+          ];
           environment = {
             MAIN_URL = "https://${host}";
             FRONTEND_URL = "https://${host}";
