@@ -140,7 +140,7 @@
         };
 
         postiz = {
-          image = "ghcr.io/gitroomhq/postiz-app:v2.26.4";
+          image = "ghcr.io/gitroomhq/postiz-app:v2.28.0";
           networks = [ network ];
           dependsOn = [
             "postiz-postgres"
