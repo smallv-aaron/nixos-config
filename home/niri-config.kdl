@@ -286,6 +286,11 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 
+// Open the browser and TUIOS at login. Attaching starts the TUIOS daemon,
+// which restores the sessions saved before the reboot.
+spawn-at-startup "brave-origin"
+spawn-at-startup "wezterm" "start" "--" "tuios" "attach"
+
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 

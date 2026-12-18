@@ -20,6 +20,11 @@ open_default_window = true
 [agents]
 enabled = true
 
+[daemon]
+# After a reboot or daemon restart, type `claude --resume <id>` into each
+# restored pane that had a Claude Code conversation (the default asks first).
+resume_agents = "auto"
+
 # Machines to open sessions on with `tuios attach --host NAME`.
 [hosts.beelink]
 addr = "beelink"
