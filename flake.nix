@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for Acer, Lenovo, and Beelink";
+  description = "NixOS configurations for Acer, Lenovo, Beelink, and the VPS";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
