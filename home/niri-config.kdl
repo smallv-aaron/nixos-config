@@ -106,6 +106,22 @@ input {
     position x=1280 y=0
 }
 
+// Acer's two monitors, matched by make, model and serial so the blocks
+// apply only to these screens: the LG ultrawide on the left (focused at
+// startup), the ViewSonic to its right, top edges aligned.
+output "LG Electronics LG HDR WQHD 0x000CFD56" {
+    mode "3440x1440@59.973"
+    scale 1
+    position x=0 y=0
+    focus-at-startup
+}
+
+output "ViewSonic Corporation VX2452 Series TVT144300519" {
+    mode "1920x1080@60.000"
+    scale 1
+    position x=3440 y=0
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
