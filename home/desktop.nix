@@ -91,6 +91,50 @@
     pkgs.nerd-fonts.symbols-only
     pkgs.symbola
     pkgs.zathura
+
+    # Niri runs this at login. Opening the apps one after the other fixes
+    # their order: Brave Origin on the left, TUIOS to its right, each half
+    # the screen (full width on Lenovo). WezTerm picks its own width (see
+    # its window rule in the Niri config), so set it once the window is up.
+    (pkgs.writeShellApplication {
+      name = "niri-startup-apps";
+      runtimeInputs = [
+        pkgs.jq
+        pkgs.wezterm
+      ];
+      text = ''
+        # Print the id of the first window with this app id, waiting up to 30s.
+        wait_for_window() {
+          for _ in $(seq 150); do
+            id=$(niri msg -j windows |
+              jq -r --arg app "$1" 'map(select(.app_id == $app)) | .[0].id // empty')
+            if [ -n "$id" ]; then
+              echo "$id"
+              return 0
+            fi
+            sleep 0.2
+          done
+          return 1
+        }
+
+        brave-origin &
+        if browser=$(wait_for_window brave-origin); then
+          niri msg action focus-window --id "$browser"
+        fi
+
+        # Half width, except on Lenovo's laptop screen, where windows open
+        # full width.
+        width=50%
+        if [ "$(niri msg -j focused-output | jq -r .name)" = eDP-1 ]; then
+          width=100%
+        fi
+
+        wezterm start -- tuios attach &
+        if terminal=$(wait_for_window org.wezfurlong.wezterm); then
+          niri msg action set-window-width --id "$terminal" "$width"
+        fi
+      '';
+    })
   ];
 
   xdg.configFile."wezterm/wezterm.lua".source = ./wezterm.lua;

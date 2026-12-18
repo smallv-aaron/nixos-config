@@ -122,6 +122,13 @@ output "ViewSonic Corporation VX2452 Series TVT144300519" {
     position x=3440 y=0
 }
 
+// Lenovo's laptop screen is small, so open windows full width there.
+output "eDP-1" {
+    layout {
+        default-column-width { proportion 1.0; }
+    }
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -286,10 +293,10 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 
-// Open the browser and TUIOS at login. Attaching starts the TUIOS daemon,
-// which restores the sessions saved before the reboot.
-spawn-at-startup "brave-origin"
-spawn-at-startup "wezterm" "start" "--" "tuios" "attach"
+// Open the browser and TUIOS at login, side by side (see niri-startup-apps
+// in desktop.nix). Attaching starts the TUIOS daemon, which restores the
+// sessions saved before the reboot.
+spawn-at-startup "niri-startup-apps"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
