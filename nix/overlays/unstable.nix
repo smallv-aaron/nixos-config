@@ -20,6 +20,7 @@
         {
           inherit (unstable)
             claude-code # releases several times a week
+            noctalia # its own flake compiles for 25 minutes; this one is cached
             nushell # new features ship monthly
             rust-analyzer # weekly releases
             rustdesk-flutter # 26.11 gets no version backports (stuck at 1.5.0)

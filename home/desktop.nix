@@ -13,6 +13,10 @@
 
   programs.noctalia = {
     enable = true;
+    # The module comes from Noctalia's flake, the package from nixos-unstable
+    # (nix/overlays/unstable.nix), which is prebuilt. Keep the two versions
+    # close: the module writes the config this package reads.
+    package = pkgs.noctalia;
     systemd.enable = true;
 
     # Show the bar only on empty workspaces. It never reserves space, so
