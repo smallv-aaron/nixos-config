@@ -290,9 +290,6 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "waybar"
-
 // Open the browser and TUIOS at login, side by side (see niri-startup-apps
 // in desktop.nix). Attaching starts the TUIOS daemon, which restores the
 // sessions saved before the reboot.
@@ -402,7 +399,7 @@ binds {
     Super+Alt+V hotkey-overlay-title="Open Voice Studio: VoiceStudio" { spawn "voicestudio"; }
     Super+Alt+I hotkey-overlay-title="Open Graphics Editor: Inkscape" { spawn "inkscape"; }
     Super+Shift+S hotkey-overlay-title="Open Satty" { spawn-sh "noctalia msg screenshot-region --pipe-to-command --pipe-command 'satty -f -'"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia" { spawn "noctalia" "msg" "session" "lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
