@@ -12,10 +12,21 @@ formatter = { command = "mix", args = ["format", "--stdin-filename", "%{buffer_n
 
 [[language]]
 name = "nix"
-language-servers = ["nil"]
+language-servers = ["nixd"]
 auto-format = true
 formatter = { command = "nixfmt" }
 
 [[language]]
 name = "rust"
 auto-format = true
+
+# nixd completes NixOS and Home Manager options from this repo's flake
+# (Acer's configuration).
+[language-server.nixd]
+command = "nixd"
+
+[language-server.nixd.config.nixd]
+nixpkgs.expr = 'import (builtins.getFlake "/home/smallv/nixos-config").inputs.nixpkgs { }'
+formatting.command = ["nixfmt"]
+options.nixos.expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options'
+options.home_manager.expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options.home-manager.users.type.getSubOptions [ ]'

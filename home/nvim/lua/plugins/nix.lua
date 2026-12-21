@@ -3,9 +3,21 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        -- Use the Nix-managed nil (also used by Kakoune), not Mason's binary.
-        nil_ls = {
+        -- nixd from Nix (editors.nix), not Mason. Completes NixOS and Home
+        -- Manager options from this repo's flake (Acer's configuration).
+        nil_ls = { enabled = false },
+        nixd = {
           mason = false,
+          settings = {
+            nixd = {
+              nixpkgs = { expr = 'import (builtins.getFlake "/home/smallv/nixos-config").inputs.nixpkgs { }' },
+              formatting = { command = { "nixfmt" } },
+              options = {
+                nixos = { expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options' },
+                home_manager = { expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options.home-manager.users.type.getSubOptions [ ]' },
+              },
+            },
+          },
         },
       },
     },

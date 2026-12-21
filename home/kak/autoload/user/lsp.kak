@@ -10,15 +10,19 @@ provide-module config-lsp %{
     }
   }
 
-  # Nix: use the installed nil server instead of kakoune-lsp's default (nixd).
-  # kakoune-lsp only applies its defaults when lsp_servers is still empty.
+  # Nix: nixd, with NixOS and Home Manager options from this repo's flake
+  # (Acer's configuration). kakoune-lsp only applies its own defaults when
+  # lsp_servers is still empty.
   hook -group config-lsp-nix global BufSetOption filetype=nix %{
     set-option buffer lsp_servers %{
-      [nil]
+      [nixd]
       root_globs = ["flake.nix", "shell.nix", ".git", ".hg"]
-      settings_section = "nil"
-      [nil.settings.nil]
-      formatting.command = ["nixfmt", "-"]
+      settings_section = "nixd"
+      [nixd.settings.nixd]
+      nixpkgs.expr = 'import (builtins.getFlake "/home/smallv/nixos-config").inputs.nixpkgs { }'
+      formatting.command = ["nixfmt"]
+      options.nixos.expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options'
+      options.home_manager.expr = '(builtins.getFlake "/home/smallv/nixos-config").nixosConfigurations.acer.options.home-manager.users.type.getSubOptions [ ]'
     }
   }
 
