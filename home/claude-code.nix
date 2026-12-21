@@ -28,6 +28,18 @@ let
     jq 'del(.skills)' .claude-plugin/plugin.json > plugin.json.tmp
     mv plugin.json.tmp .claude-plugin/plugin.json
   '';
+
+  # NixOS has no /bin/bash, so hook scripts that name it fail to start. Remove
+  # once upstream uses `#!/usr/bin/env bash` everywhere.
+  fixBashShebangs = ''
+    find . -type f -name '*.sh' -exec sed -i '1s|^#! */bin/bash|#!/usr/bin/env bash|' {} +
+  '';
+
+  phxPlugin =
+    fixPluginPaths "phx" "${inputs.claude-elixir-phoenix}/plugins/elixir-phoenix"
+      fixBashShebangs;
+
+  ashPlugin = fixPluginPaths "ash" "${inputs.claude-marketplace-elixir}/plugins/ash" fixBashShebangs;
 in
 {
   programs.claude-code = {
@@ -40,10 +52,10 @@ in
       context7 = "${inputs.claude-plugins-official}/external_plugins/context7";
       code-review = "${inputs.claude-plugins-official}/plugins/code-review";
       frontend-design = "${inputs.claude-plugins-official}/plugins/frontend-design";
-      phx = "${inputs.claude-elixir-phoenix}/plugins/elixir-phoenix";
+      phx = phxPlugin;
       ecto = "${inputs.claude-elixir-phoenix}/plugins/ecto";
       lv = "${inputs.claude-elixir-phoenix}/plugins/lv";
-      ash = "${inputs.claude-marketplace-elixir}/plugins/ash";
+      ash = ashPlugin;
       egm = egmPlugin;
       hallmark = "${inputs.hallmark}";
       impeccable = impeccablePlugin;
