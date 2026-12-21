@@ -8,6 +8,7 @@
   imports = [
     inputs.noctalia.homeModules.default
     ./zathura.nix
+    ./ghostty.nix
   ];
 
   programs.noctalia = {
@@ -85,6 +86,7 @@
 
   home.packages = [
     pkgs.fuzzel
+    # Fallback terminal; Ghostty (ghostty.nix) is the default.
     pkgs.wezterm
     pkgs.satty
     pkgs.nerd-fonts.jetbrains-mono
@@ -94,13 +96,12 @@
 
     # Niri runs this at login. Opening the apps one after the other fixes
     # their order: Brave Origin on the left, TUIOS to its right, each half
-    # the screen (full width on Lenovo). WezTerm picks its own width (see
-    # its window rule in the Niri config), so set it once the window is up.
+    # the screen (full width on Lenovo). Set the terminal's width once its
+    # window is up.
     (pkgs.writeShellApplication {
       name = "niri-startup-apps";
       runtimeInputs = [
         pkgs.jq
-        pkgs.wezterm
       ];
       text = ''
         # Print the id of the first window with this app id, waiting up to 30s.
@@ -129,8 +130,8 @@
           width=100%
         fi
 
-        wezterm start -- tuios attach &
-        if terminal=$(wait_for_window org.wezfurlong.wezterm); then
+        ghostty -e tuios attach &
+        if terminal=$(wait_for_window com.mitchellh.ghostty); then
           niri msg action set-window-width --id "$terminal" "$width"
         fi
       '';

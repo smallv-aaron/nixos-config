@@ -390,8 +390,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Super+Return hotkey-overlay-title="Open a Terminal: WezTerm" { spawn "wezterm"; }
-    Super+T hotkey-overlay-title="Open TUIOS (latest session)" { spawn "wezterm" "start" "--" "tuios" "attach"; }
+    Super+Return hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
+    Super+T hotkey-overlay-title="Open TUIOS (latest session)" { spawn "ghostty" "-e" "tuios" "attach"; }
     Super+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+B hotkey-overlay-title="Open Browser: Brave Origin" { spawn "brave-origin"; }
     Super+D hotkey-overlay-title="Toggle Voice Dictation" { spawn "voxtype" "record" "toggle"; }
