@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   inputs,
   ...
@@ -8,6 +7,7 @@
 {
   imports = [
     ./yazi
+    inputs.nix-index-database.homeModules.nix-index
   ];
 
   home.username = "smallv";
@@ -77,6 +77,51 @@
     historyWidget.command = "";
   };
 
+  # Load a project's dev shell on cd, cached by nix-direnv.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
+  # Prebuilt index: `, cmd` runs a program without installing it, and an
+  # unknown command names the package that provides it.
+  programs.nix-index.enable = true;
+  programs.nix-index-database.comma.enable = true;
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "SmallV";
+      user.email = "ropeadope2021@gmail.com";
+      init.defaultBranch = "main";
+      merge.conflictStyle = "zdiff3";
+    };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      line-numbers = true;
+    };
+  };
+
+  programs.jujutsu = {
+    enable = true;
+    settings.user = {
+      name = "SmallV";
+      email = "ropeadope2021@gmail.com";
+    };
+  };
+
+  programs.btop.enable = true;
+
+  programs.tealdeer = {
+    enable = true;
+    settings.updates.auto_update = true;
+  };
+
   programs.nushell = {
     enable = true;
     package = pkgs.nushell;
@@ -94,6 +139,11 @@
       procs
       jq
       yq-go
+      difftastic
+      sd
+      xh
+      hyperfine
+      just
     ])
     ++ [
       pkgs.ncdu

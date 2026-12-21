@@ -193,16 +193,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797262657,
-        "narHash": "sha256-DrqiAh/up3SjAnOV2lL5J188S34Lv5ZqkcuHQQi08m0=",
+        "lastModified": 1797680128,
+        "narHash": "sha256-EtENjlGEpniVRiMXBU7Hr/JQk4dx6lh8dIqcet7m+aQ=",
         "owner": "SeniorMatt",
         "repo": "kinoklip",
-        "rev": "85a328864348b35cf5a7d1fd921eec80eca99cee",
+        "rev": "966f313a4765b3b2183924d3b0146baa65c4f771",
         "type": "github"
       },
       "original": {
         "owner": "SeniorMatt",
-        "ref": "v1.17.2",
+        "ref": "v1.17.3",
         "repo": "kinoklip",
         "type": "github"
       }
@@ -220,6 +220,26 @@
       "original": {
         "owner": "GoogleChrome",
         "repo": "modern-web-guidance",
+        "type": "github"
+      }
+    },
+    "nix-index-database": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797756384,
+        "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
+        "owner": "nix-community",
+        "repo": "nix-index-database",
+        "rev": "4894db370ace3c3b695b176365a012301beff053",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nix-index-database",
         "type": "github"
       }
     },
@@ -336,6 +356,7 @@
         "import-tree": "import-tree",
         "kinoklip": "kinoklip",
         "modern-web-guidance": "modern-web-guidance",
+        "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
@@ -422,16 +443,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794345760,
-        "narHash": "sha256-CPo6hWALy+bAoKgX0m05Hw8oAL2whc1vgaHJdY4bjYU=",
+        "lastModified": 1795832040,
+        "narHash": "sha256-PtnVXhyOqUb11bmpwGBY9l5e3fDbkPQfDr7/lHaplZ0=",
         "owner": "peteonrails",
         "repo": "voxtype",
-        "rev": "0de36ae0ce1f040af732c71ceff5fec490d05a44",
+        "rev": "7e856650c75f0a04ca3218be4c3562c85c61fa69",
         "type": "github"
       },
       "original": {
         "owner": "peteonrails",
-        "ref": "v1.2.1",
+        "ref": "v1.3.2",
         "repo": "voxtype",
         "type": "github"
       }

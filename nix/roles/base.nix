@@ -24,6 +24,20 @@
         "flakes"
       ];
 
+      # nh: rebuilds with a progress view and a package diff, plus weekly
+      # cleanup of old generations (keeps the last 5 and anything under 14 days).
+      programs.nh = {
+        enable = true;
+        flake = "/home/smallv/nixos-config";
+        clean = {
+          enable = true;
+          extraArgs = "--keep-since 14d --keep 5";
+        };
+      };
+
+      # Home Manager's nix-index (with its prebuilt database) answers unknown commands.
+      programs.command-not-found.enable = false;
+
       networking.networkmanager.enable = true;
 
       services.openssh = {

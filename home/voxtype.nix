@@ -5,7 +5,7 @@ let
 
   # nixpkgs 26.11's Rust setup hook makes onig_sys and libsqlite3-sys link the
   # system Oniguruma and SQLite instead of their bundled copies, but voxtype's
-  # flake (v1.2.1, and v1.3.2 too) doesn't list them as build inputs, so the
+  # flake (v1.3.2) doesn't list them as build inputs, so the
   # build fails. Remove this once upstream adds them.
   voxtypeUnwrapped = voxtypePackages.voxtype-onnx-unwrapped.overrideAttrs (old: {
     buildInputs = (old.buildInputs or [ ]) ++ [
