@@ -144,6 +144,36 @@
 
   xdg.configFile."wezterm/wezterm.lua".source = ./wezterm.lua;
 
+  # On COSMIC, Fcitx5's Wayland input-method frontend re-sends every key
+  # through a virtual keyboard, and cosmic-comp then drops NumLock (LED off,
+  # NumLock key stops toggling). There, run Fcitx5 without that frontend and
+  # point GTK and Qt apps at Fcitx5 directly, as on GNOME. niri is unchanged.
+  # This replaces the package's autostart entry, which both sessions run.
+  xdg.configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
+    [Desktop Entry]
+    Name=Fcitx 5
+    Exec=${pkgs.writeShellScript "fcitx5-autostart" ''
+      if [ "$XDG_CURRENT_DESKTOP" = COSMIC ]; then
+        exec fcitx5 --disable=waylandim
+      fi
+      exec fcitx5
+    ''}
+    Icon=fcitx
+    NoDisplay=true
+    Terminal=false
+    Type=Application
+    X-GNOME-AutoRestart=false
+  '';
+
+  # start-cosmic runs a fish login shell (with XDG_CURRENT_DESKTOP already
+  # set) to build the session's environment, so apps inherit these.
+  programs.fish.loginShellInit = ''
+    if test "$XDG_CURRENT_DESKTOP" = COSMIC
+      set -gx GTK_IM_MODULE fcitx
+      set -gx QT_IM_MODULE fcitx
+    end
+  '';
+
   # Manage all Fcitx5 themes from the repository.
   xdg.dataFile."fcitx5/themes".source = ./files/fcitx5/themes;
 
