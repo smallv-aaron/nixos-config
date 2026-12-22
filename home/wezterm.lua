@@ -10,7 +10,7 @@ config.line_height = 1.1
 
 -- Appearance
 config.enable_tab_bar = false
-config.window_decorations = "NONE"
+config.window_decorations = "TITLE | RESIZE"
 config.window_background_opacity = 0.90
 config.window_padding = {
 	left = 12,
