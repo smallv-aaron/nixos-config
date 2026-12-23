@@ -2,7 +2,8 @@
 
 ;;; Commentary:
 ;; An Org export for Touying (Typst slides), next to ox-typst's plain Typst
-;; export: C-c C-e t.  One Org file gives FILE.typ, then FILE-slides.pdf and
+;; export: C-c C-e t.  One Org file gives FILE.typ, then FILE-slides.pdf with
+;; FILE-slides.pdfpc (notes and steps for the pdfpc presenter console), and
 ;; FILE-handout.pdf (Touying's article mode, --input export-mode=article).
 ;;
 ;; The Org file loads Touying and a theme itself, for example:
@@ -68,8 +69,10 @@ SUBTREEP, VISIBLE-ONLY, BODY-ONLY and EXT-PLIST are as in `org-export-to-file'."
   (interactive)
   (setq org-typst--file-paths nil)
   ;; Picture paths go on the typst command line, which ox-typst writes at the
-  ;; top of the file; running the file with sh runs it with $OUT and $MODE.
-  (let ((org-typst-process "typst c \"%s\" \"$OUT\" --input export-mode=$MODE")
+  ;; top of the file; running the file with sh runs it: with $OUT and $MODE it
+  ;; compiles; with CMD="eval --in" and $EVAL an expression it prints that.
+  (let ((org-typst-process
+         "typst ${CMD:-c} \"%s\" ${EVAL:-\"$OUT\" --input export-mode=$MODE}")
         (org-typst-heading-numbering 'none))
     (org-export-to-file 'touying (org-export-output-file-name ".typ" subtreep)
       nil subtreep visible-only body-only ext-plist)))
@@ -95,7 +98,15 @@ Return the slides' file name.  The arguments are as in
           (display-buffer log)
           (user-error "Typst failed for %s; see *Org Touying compile*"
                       (file-name-nondirectory (cdr job))))))
-    (message "Wrote %s-slides.pdf and %s-handout.pdf"
+    ;; pdfpc reads FILE-slides.pdfpc beside the PDF: notes, and which pages
+    ;; are steps of one slide.
+    (let ((process-environment (append (list "CMD=eval --in"
+                                                   "EVAL=query(<pdfpc-file>).first().value")
+                                             process-environment)))
+      (with-temp-file (concat base "-slides.pdfpc")
+        (unless (zerop (call-process "sh" nil (list t nil) nil typ))
+          (user-error "Could not write %s-slides.pdfpc" (file-name-nondirectory base)))))
+    (message "Wrote %s-slides.pdf (with .pdfpc) and %s-handout.pdf"
              (file-name-nondirectory base) (file-name-nondirectory base))
     (concat base "-slides.pdf")))
 

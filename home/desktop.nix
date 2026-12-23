@@ -97,6 +97,9 @@
     pkgs.nerd-fonts.symbols-only
     pkgs.symbola
     pkgs.zathura
+    # Presenter console for PDF slides: next slide, timer and notes on the
+    # laptop, the slide alone on the projector. Touying decks bring a .pdfpc.
+    pkgs.pdfpc
 
     # Niri runs this at login. Opening the apps one after the other fixes
     # their order: Brave Origin on the left, TUIOS to its right, each half
