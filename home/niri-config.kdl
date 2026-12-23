@@ -403,6 +403,12 @@ binds {
     Super+Shift+S hotkey-overlay-title="Open Satty" { spawn-sh "noctalia msg screenshot-region --pipe-to-command --pipe-command 'satty -f -'"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia" { spawn "noctalia" "msg" "session" "lock"; }
 
+    // Remote-desktop size for the Acer's LG ultrawide: 1920x1080 fits a laptop
+    // screen over RustDesk. Lasts until restored or niri reloads its config.
+    // On machines without HDMI-A-1 these do nothing.
+    Super+Alt+R hotkey-overlay-title="Ultrawide: Remote Size (1080p)" { spawn "niri" "msg" "output" "HDMI-A-1" "mode" "1920x1080@60.000"; }
+    Super+Alt+Shift+R hotkey-overlay-title="Ultrawide: Restore Native Size" { spawn "niri" "msg" "output" "HDMI-A-1" "mode" "3440x1440@59.973"; }
+
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).
