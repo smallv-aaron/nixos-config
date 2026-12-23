@@ -55,3 +55,7 @@
 (package! catppuccin-theme)
 (package! heex-ts-mode)
 (package! elixir-ts-mode)
+
+;; Typst: editing .typ files, and exporting Org to Typst (slides with Touying).
+(package! typst-ts-mode)
+(package! ox-typst)

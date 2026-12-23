@@ -48,6 +48,11 @@
       # conversion and metadata stripping, then a metadata check.
       imagemagick
       exiftool
+
+      # Slides and handouts from Org: Typst with Touying built in from nixpkgs
+      # (nothing is downloaded at compile time), and its language server.
+      (typst.withPackages (ps: [ ps.touying ]))
+      tinymist
     ])
     ++ (with pkgs.beam29Packages; [
       (elixir-ls.override {

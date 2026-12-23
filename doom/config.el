@@ -86,6 +86,12 @@
 (add-to-list 'auto-mode-alist '("\\.heex\\'" . heex-ts-mode))
 (after! lsp-elixir
   (setq lsp-elixir-server-command '("elixir-ls")))
+;; Typst: tree-sitter mode with tinymist, and Org's Typst exporter (C-c C-e y).
+(use-package! typst-ts-mode
+  :mode ("\\.typ\\'" . typst-ts-mode)
+  :hook (typst-ts-mode . lsp!))
+(after! ox
+  (require 'ox-typst))
 (after! org-re-reveal
   (setq org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@6"
         org-re-reveal-revealjs-version "6"))
