@@ -14,7 +14,7 @@
 
       theme = "everforest";
       background-opacity = 0.9;
-      window-decoration = "server";
+      window-decoration = "none";
       window-padding-x = 12;
       window-padding-y = "10,8";
       # Keep the padding the theme's background, not the edge cell's.
