@@ -17,6 +17,7 @@
           networking.hostName = "acer";
 
           my.sshFrom = [ "lenovo" ];
+          my.rustdeskDrm = true;
 
           # YouTube video production: screen recording, editing, media
           # conversion, graphics, VoiceStudio for voice (TTS/dictation), and
