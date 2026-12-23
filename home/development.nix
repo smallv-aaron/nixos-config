@@ -9,6 +9,12 @@
     ./claude-code.nix
   ];
 
+  # typst-studio, the slide design system, as a local Typst package: decks
+  # `#import "@local/studio:0.1.0": *`. Linked live, so edits show at once.
+  # Clone it to ~/Projects/typst-studio on each machine.
+  xdg.dataFile."typst/packages/local/studio/0.1.0".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/typst-studio";
+
   xdg.configFile."doom".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/doom";
 
