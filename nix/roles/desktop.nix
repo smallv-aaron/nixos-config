@@ -12,6 +12,7 @@
         cosmicDesktop
         niriDesktop
         fcitx5
+        rustdeskDesktop
         localCa
       ];
 

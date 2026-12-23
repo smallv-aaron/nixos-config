@@ -13,6 +13,7 @@
 
       {
         networking.hostName = "lenovo";
+        my.rustdeskDrm = true;
 
         my.sshFrom = [
           "acer"
