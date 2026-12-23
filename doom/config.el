@@ -90,8 +90,10 @@
 (use-package! typst-ts-mode
   :mode ("\\.typ\\'" . typst-ts-mode)
   :hook (typst-ts-mode . lsp!))
+;; Touying slides and handout from Org (C-c C-e t): lisp/ox-typst-touying.el.
 (after! ox
-  (require 'ox-typst))
+  (require 'ox-typst)
+  (load! "lisp/ox-typst-touying"))
 (after! org-re-reveal
   (setq org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@6"
         org-re-reveal-revealjs-version "6"))
