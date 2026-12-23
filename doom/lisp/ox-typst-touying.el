@@ -2,9 +2,13 @@
 
 ;;; Commentary:
 ;; An Org export for Touying (Typst slides), next to ox-typst's plain Typst
-;; export: C-c C-e t.  One Org file gives FILE.typ, then FILE-slides.pdf with
-;; FILE-slides.pdfpc (notes and steps for the pdfpc presenter console), and
-;; FILE-handout.pdf (Touying's article mode, --input export-mode=article).
+;; export: C-c C-e t.  One Org file gives FILE.typ, then three PDFs, one per
+;; Touying export mode (--input export-mode=..):
+;; - FILE-slides.pdf, presentation: a page per reveal step, for presenting,
+;;   with FILE-slides.pdfpc (notes and steps for the pdfpc presenter console);
+;; - FILE-print.pdf, handout: a page per slide with every step shown, to
+;;   share or print;
+;; - FILE-handout.pdf, article: the A4 handout, flowing text.
 ;;
 ;; The Org file loads Touying and a theme itself, for example:
 ;;   #+typst_header: #import "style.typ": *
@@ -57,7 +61,7 @@
   :menu-entry
   '(?t "Export to Touying"
        ((?f "As Typst file" org-touying-export-to-typst)
-        (?p "As slides and handout PDFs" org-touying-export-to-pdf)
+        (?p "As slides, print and handout PDFs" org-touying-export-to-pdf)
         (?o "As PDFs and open slides"
             (lambda (a s v b)
               (org-open-file (org-touying-export-to-pdf a s v b)))))))
@@ -79,7 +83,7 @@ SUBTREEP, VISIBLE-ONLY, BODY-ONLY and EXT-PLIST are as in `org-export-to-file'."
 
 ;;;###autoload
 (defun org-touying-export-to-pdf (&optional async subtreep visible-only body-only ext-plist)
-  "Export to Typst, then compile BASE-slides.pdf and BASE-handout.pdf.
+  "Export to Typst, then compile BASE-slides.pdf, BASE-print.pdf and BASE-handout.pdf.
 Return the slides' file name.  The arguments are as in
 `org-touying-export-to-typst'."
   (interactive)
@@ -89,7 +93,8 @@ Return the slides' file name.  The arguments are as in
          (log (get-buffer-create "*Org Touying compile*"))
          (default-directory (file-name-directory typ)))
     (with-current-buffer log (erase-buffer))
-    (dolist (job `(("slides" . ,(concat base "-slides.pdf"))
+    (dolist (job `(("presentation" . ,(concat base "-slides.pdf"))
+                   ("handout" . ,(concat base "-print.pdf"))
                    ("article" . ,(concat base "-handout.pdf"))))
       (let ((process-environment (append (list (concat "OUT=" (cdr job))
                                                (concat "MODE=" (car job)))
@@ -106,8 +111,9 @@ Return the slides' file name.  The arguments are as in
       (with-temp-file (concat base "-slides.pdfpc")
         (unless (zerop (call-process "sh" nil (list t nil) nil typ))
           (user-error "Could not write %s-slides.pdfpc" (file-name-nondirectory base)))))
-    (message "Wrote %s-slides.pdf (with .pdfpc) and %s-handout.pdf"
-             (file-name-nondirectory base) (file-name-nondirectory base))
+    (let ((name (file-name-nondirectory base)))
+      (message "Wrote %s-slides.pdf (with .pdfpc), %s-print.pdf and %s-handout.pdf"
+               name name name))
     (concat base "-slides.pdf")))
 
 (provide 'ox-typst-touying)
