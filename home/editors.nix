@@ -16,6 +16,7 @@ let
   # Fixes a segfault that Peneira triggers when a filtered candidate list is
   # exactly 23 bytes: https://github.com/mawww/kakoune/issues/5593
   # Remove once a Kakoune release includes the fix (this builds from source).
+  # uptrail: github:mawww/kakoune#5600 until=nixpkgs pkg=kakoune-unwrapped
   kakouneUnwrapped = pkgs.kakoune-unwrapped.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ./patches/kakoune-string-assign-overflow.patch ];
   });

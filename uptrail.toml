@@ -1,0 +1,18 @@
+# Upstream fixes this config waits on that have no line of their own here.
+# Checked by `uptrail check` (~/Projects/uptrail).
+
+[[wait]]
+ref = "github:NixOS/nixpkgs#603364"
+until = "nixpkgs"
+note = "Immich v4 on beelink; then switch Immich off the 26.11 module"
+
+[[wait]]
+ref = "github:peteonrails/voxtype#1245"
+until = "input"
+input = "voxtype"
+note = "isDarwin warning at eval; bump the voxtype input"
+
+[[wait]]
+ref = "github:gitroomhq/postiz-app#2350"
+until = "released"
+note = "Postiz Instagram can't connect with a new Meta app"
