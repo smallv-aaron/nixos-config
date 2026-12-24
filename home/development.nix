@@ -59,6 +59,14 @@
       # (nothing is downloaded at compile time), and its language server.
       (typst.withPackages (ps: [ ps.touying ]))
       tinymist
+
+      # Nix: browse what a build pulls in (`nix-tree /run/current-system`),
+      # lint and find unused code in this config, and fuzzy-search packages
+      # and options in the terminal.
+      nix-tree
+      statix
+      deadnix
+      nix-search-tv
     ])
     ++ (with pkgs.beam29Packages; [
       (elixir-ls.override {

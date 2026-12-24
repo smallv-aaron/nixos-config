@@ -5,6 +5,9 @@
 }:
 
 let
+  # Where the live-linked Kakoune files are edited.
+  kakDir = "${config.home.homeDirectory}/nixos-config/home/kak";
+
   # Kakoune wrapped with the plugins from ./kak/plugins.nix
   kakoune = pkgs.wrapKakoune kakouneUnwrapped {
     plugins = builtins.attrValues (import ./kak/plugins.nix { inherit pkgs; });
@@ -60,19 +63,17 @@ in
   xdg.configFile."nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/nvim";
 
-  # Kakoune configuration
-  xdg.configFile."kak".source = pkgs.runCommand "kak-config" { } ''
-    cp -r ${./kak}/. $out
-    chmod -R u+w $out
-
-    # Plugin definitions are Nix, not Kakoune config
-    rm $out/plugins.nix
-
-    # A user autoload directory replaces the runtime one, so link the standard
-    # runtime scripts and the wrapper's plugins back in.
-    ln -s ${kakoune}/share/kak/autoload/rc $out/autoload/rc
-    ln -s ${kakoune}/share/kak/autoload/plugins $out/autoload/plugins
-  '';
+  # Kakoune configuration. The files you edit (kakrc, colors, user scripts)
+  # are linked live, so a change needs only `:source %val{config}/kakrc` or a
+  # restart. Kakoune's runtime scripts and the plugins from ./kak/plugins.nix
+  # come from the store: a user autoload directory replaces the runtime one,
+  # so they are linked back in.
+  xdg.configFile."kak/kakrc".source = config.lib.file.mkOutOfStoreSymlink "${kakDir}/kakrc";
+  xdg.configFile."kak/colors".source = config.lib.file.mkOutOfStoreSymlink "${kakDir}/colors";
+  xdg.configFile."kak/autoload/user".source =
+    config.lib.file.mkOutOfStoreSymlink "${kakDir}/autoload/user";
+  xdg.configFile."kak/autoload/rc".source = "${kakoune}/share/kak/autoload/rc";
+  xdg.configFile."kak/autoload/plugins".source = "${kakoune}/share/kak/autoload/plugins";
 
   xdg.configFile."kak-tree-sitter/config.toml".source = "${kakTreeSitterConfig}/config.toml";
 

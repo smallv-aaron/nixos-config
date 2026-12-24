@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -27,7 +28,10 @@
     };
   };
 
-  xdg.configFile."niri/config.kdl".source = ./niri-config.kdl;
+  # Linked live: niri reloads the file on save (and keeps the last good
+  # config if it has an error), so edits need no rebuild.
+  xdg.configFile."niri/config.kdl".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/niri-config.kdl";
 
   # Apps that register handlers (`xdg-mime default`, Claude Code's
   # claude-cli:// handler) rewrite mimeapps.list in place, turning the
