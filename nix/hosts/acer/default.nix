@@ -19,6 +19,9 @@
           my.sshFrom = [ "lenovo" ];
           my.rustdeskDrm = true;
 
+          # Weekly check for upstream fixes this config waits on.
+          home-manager.users.smallv.imports = [ ../../../home/uptrail.nix ];
+
           # YouTube video production: screen recording, editing, media
           # conversion, graphics, VoiceStudio for voice (TTS/dictation), and
           # Kinoklip as a second editor. Uploading to the Chinese platforms

@@ -85,6 +85,13 @@
       url = "github:peteonrails/voxtype/v1.3.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Reports when upstream fixes for this config's workarounds land
+    # (home/uptrail.nix).
+    uptrail = {
+      url = "github:smallv-aaron/uptrail";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./nix);

@@ -362,6 +362,7 @@
         "noctalia": "noctalia",
         "sops-nix": "sops-nix",
         "superpowers": "superpowers",
+        "uptrail": "uptrail",
         "voicestudio": "voicestudio",
         "voxtype": "voxtype"
       }
@@ -414,6 +415,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "uptrail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798154155,
+        "narHash": "sha256-1ZEWp4tG38nqHU/yAl4AM7SmOzSi4J9jjX93zFhym68=",
+        "owner": "smallv-aaron",
+        "repo": "uptrail",
+        "rev": "199e53812aa9d97aae0087b1d0a35c84f57392d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smallv-aaron",
+        "repo": "uptrail",
         "type": "github"
       }
     },
