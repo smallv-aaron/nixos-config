@@ -3,8 +3,9 @@
 
 [[wait]]
 ref = "github:NixOS/nixpkgs#603364"
-until = "nixpkgs"
-note = "Immich v4 on beelink; then switch Immich off the 26.11 module"
+until = "input"
+input = "nixpkgs-unstable"
+note = "Immich v4 for beelink: take package + module from unstable (never backported to 26.11)"
 
 [[wait]]
 ref = "github:peteonrails/voxtype#1245"
