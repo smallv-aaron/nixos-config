@@ -17,6 +17,7 @@
       homepage
       immich
       jellyfin
+      miniflux
       paperless
       postiz
       postgresql

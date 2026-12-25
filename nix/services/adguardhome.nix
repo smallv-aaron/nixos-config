@@ -39,6 +39,7 @@
               "homepage.home.arpa"
               "immich.home.arpa"
               "jellyfin.home.arpa"
+              "miniflux.home.arpa"
               "paperless.home.arpa"
               "qbittorrent.home.arpa"
               "stirling-pdf.home.arpa"

@@ -18,6 +18,7 @@
         "/mnt/Backup/Documents/Paperless"
         "/var/lib/paperless"
         "/var/lib/paperless-backup"
+        "/var/lib/miniflux-backup"
         "/var/lib/jellyfin"
         "/var/lib/postiz/uploads"
         "/var/lib/postiz-backup"
@@ -26,6 +27,7 @@
       backupPrepareCommand = ''
         install -d -o postgres -g postgres -m 0700 /var/lib/immich-backup
         install -d -o postgres -g postgres -m 0700 /var/lib/paperless-backup
+        install -d -o postgres -g postgres -m 0700 /var/lib/miniflux-backup
 
         runuser -u postgres -- pg_dump \
           --format=custom \
@@ -36,6 +38,11 @@
           --format=custom \
           paperless \
           --file=/var/lib/paperless-backup/paperless.dump
+
+        runuser -u postgres -- pg_dump \
+          --format=custom \
+          miniflux \
+          --file=/var/lib/miniflux-backup/miniflux.dump
 
         # Postiz runs its own Postgres in a container (postiz.nix). If it is
         # down, back up the rest rather than failing the whole run.
@@ -56,6 +63,7 @@
         rm -f /var/lib/immich-backup/immich.dump
         rm -f /var/lib/immich-backup/globals.sql
         rm -f /var/lib/paperless-backup/paperless.dump
+        rm -f /var/lib/miniflux-backup/miniflux.dump
         rm -f /var/lib/postiz-backup/postiz.dump
       '';
 

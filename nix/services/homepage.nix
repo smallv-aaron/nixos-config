@@ -35,6 +35,10 @@
             style = "row";
             columns = 2;
           };
+          Reading = {
+            style = "row";
+            columns = 2;
+          };
           Downloads = {
             style = "row";
             columns = 2;
@@ -217,6 +221,18 @@
                 icon = "mdi-web";
                 href = "https://smallv.fyi";
                 description = "Personal site";
+              };
+            }
+          ];
+        }
+
+        {
+          Reading = [
+            {
+              Miniflux = {
+                icon = "mdi-rss";
+                href = "https://miniflux.home.arpa";
+                description = "Feed reader";
               };
             }
           ];

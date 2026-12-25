@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Feeds Miniflux subscribes to (miniflux.nix). Each category is a folder in
+  Miniflux. Adding a feed here adds it on the next switch; removing one
+  here doesn't unsubscribe it, so delete it in the web UI too.
+
+  YouTube: https://www.youtube.com/feeds/videos.xml?channel_id=<id>, where
+  the id (UC...) is "externalId" in the channel page's source. These
+  feeds sometimes fail for a while (YouTube returns 503); Miniflux retries.
+  No Reddit: as of 2026-12 its RSS URLs return an empty "Not Found" feed.
+-->
+<opml version="2.0">
+  <head>
+    <title>Beelink Miniflux feeds</title>
+  </head>
+  <body>
+    <outline text="NixOS &amp; Nix" title="NixOS &amp; Nix">
+      <outline type="rss" text="NixOS Discourse: Announcements" xmlUrl="https://discourse.nixos.org/c/announcements/8.rss" htmlUrl="https://discourse.nixos.org/c/announcements/8"/>
+      <outline type="rss" text="NixOS Discourse: Links" xmlUrl="https://discourse.nixos.org/c/links/12.rss" htmlUrl="https://discourse.nixos.org/c/links/12"/>
+      <outline type="rss" text="NixOS Discourse: Development" xmlUrl="https://discourse.nixos.org/c/dev/14.rss" htmlUrl="https://discourse.nixos.org/c/dev/14"/>
+      <outline type="rss" text="NixOS Announcements" xmlUrl="https://nixos.org/blog/announcements-rss.xml" htmlUrl="https://nixos.org/blog/"/>
+      <outline type="rss" text="Determinate Systems" xmlUrl="https://determinate.systems/rss.xml" htmlUrl="https://determinate.systems/blog/"/>
+      <outline type="rss" text="Tweag" xmlUrl="https://www.tweag.io/rss.xml" htmlUrl="https://www.tweag.io/blog/"/>
+      <outline type="rss" text="Farid Zakaria" xmlUrl="https://fzakaria.com/feed.xml" htmlUrl="https://fzakaria.com/"/>
+      <outline type="rss" text="jade.fyi" xmlUrl="https://jade.fyi/rss.xml" htmlUrl="https://jade.fyi/"/>
+      <outline type="rss" text="Xe Iaso" xmlUrl="https://xeiaso.net/blog.rss" htmlUrl="https://xeiaso.net/blog/"/>
+      <outline type="rss" text="Lobsters: nix" xmlUrl="https://lobste.rs/t/nix.rss" htmlUrl="https://lobste.rs/t/nix"/>
+      <outline type="rss" text="Vimjoyer (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC_zBdZ0_H_jn41FDRG7q4Tw" htmlUrl="https://www.youtube.com/@vimjoyer"/>
+      <outline type="rss" text="GitHub trending: Nix (weekly)" xmlUrl="https://mshibanami.github.io/GitHubTrendingRSS/weekly/nix.xml" htmlUrl="https://github.com/trending/nix?since=weekly"/>
+    </outline>
+
+    <outline text="Elixir" title="Elixir">
+      <outline type="rss" text="Elixir Blog" xmlUrl="https://elixir-lang.org/atom.xml" htmlUrl="https://elixir-lang.org/blog/"/>
+      <outline type="rss" text="Dashbit" xmlUrl="https://dashbit.co/feed" htmlUrl="https://dashbit.co/blog"/>
+      <outline type="rss" text="ElixirStatus" xmlUrl="https://elixirstatus.com/rss" htmlUrl="https://elixirstatus.com/"/>
+      <outline type="rss" text="Thinking Elixir Podcast" xmlUrl="https://podcast.thinkingelixir.com/rss" htmlUrl="https://podcast.thinkingelixir.com/"/>
+      <outline type="rss" text="Lobsters: elixir" xmlUrl="https://lobste.rs/t/elixir.rss" htmlUrl="https://lobste.rs/t/elixir"/>
+      <outline type="rss" text="ElixirConf (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC0l2QTnO1P2iph-86HHilMQ" htmlUrl="https://www.youtube.com/@ElixirConf"/>
+      <outline type="rss" text="GitHub trending: Elixir (weekly)" xmlUrl="https://mshibanami.github.io/GitHubTrendingRSS/weekly/elixir.xml" htmlUrl="https://github.com/trending/elixir?since=weekly"/>
+    </outline>
+
+    <outline text="Rust" title="Rust">
+      <outline type="rss" text="This Week in Rust" xmlUrl="https://this-week-in-rust.org/atom.xml" htmlUrl="https://this-week-in-rust.org/"/>
+      <outline type="rss" text="Rust Blog" xmlUrl="https://blog.rust-lang.org/feed.xml" htmlUrl="https://blog.rust-lang.org/"/>
+      <outline type="rss" text="Inside Rust" xmlUrl="https://blog.rust-lang.org/inside-rust/feed.xml" htmlUrl="https://blog.rust-lang.org/inside-rust/"/>
+      <outline type="rss" text="baby steps (Niko Matsakis)" xmlUrl="https://smallcultfollowing.com/babysteps/atom.xml" htmlUrl="https://smallcultfollowing.com/babysteps/"/>
+      <outline type="rss" text="fasterthanli.me" xmlUrl="https://fasterthanli.me/index.xml" htmlUrl="https://fasterthanli.me/"/>
+      <outline type="rss" text="matklad" xmlUrl="https://matklad.github.io/feed.xml" htmlUrl="https://matklad.github.io/"/>
+      <outline type="rss" text="corrode" xmlUrl="https://corrode.dev/rss.xml" htmlUrl="https://corrode.dev/"/>
+      <outline type="rss" text="Armin Ronacher" xmlUrl="https://lucumr.pocoo.org/feed.atom" htmlUrl="https://lucumr.pocoo.org/"/>
+      <outline type="rss" text="Lobsters: rust" xmlUrl="https://lobste.rs/t/rust.rss" htmlUrl="https://lobste.rs/t/rust"/>
+      <outline type="rss" text="No Boilerplate (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCUMwY9iS8oMyWDYIe6_RmoA" htmlUrl="https://www.youtube.com/@NoBoilerplate"/>
+      <outline type="rss" text="GitHub trending: Rust (weekly)" xmlUrl="https://mshibanami.github.io/GitHubTrendingRSS/weekly/rust.xml" htmlUrl="https://github.com/trending/rust?since=weekly"/>
+    </outline>
+
+    <outline text="Self-hosting" title="Self-hosting">
+      <outline type="rss" text="selfh.st" xmlUrl="https://selfh.st/rss/" htmlUrl="https://selfh.st/"/>
+      <outline type="rss" text="Noted" xmlUrl="https://noted.lol/rss/" htmlUrl="https://noted.lol/"/>
+      <outline type="rss" text="Jeff Geerling" xmlUrl="https://www.jeffgeerling.com/blog.xml" htmlUrl="https://www.jeffgeerling.com/blog"/>
+      <outline type="rss" text="Tailscale Blog" xmlUrl="https://tailscale.com/blog/index.xml" htmlUrl="https://tailscale.com/blog"/>
+      <outline type="rss" text="Jeff Geerling (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCR-DXc1voovS8nhAvccRZhg" htmlUrl="https://www.youtube.com/@JeffGeerling"/>
+      <outline type="rss" text="Techno Tim (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCOk-gHyjcWZNj3Br4oxwh0A" htmlUrl="https://www.youtube.com/@TechnoTim"/>
+      <outline type="rss" text="Wolfgang's Channel (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCsnGwSIHyoYN0kiINAGUKxg" htmlUrl="https://www.youtube.com/@WolfgangsChannel"/>
+      <outline type="rss" text="Hardware Haven (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCgdTVe88YVSrOZ9qKumhULQ" htmlUrl="https://www.youtube.com/@HardwareHaven"/>
+      <outline type="rss" text="Lawrence Systems (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCHkYOD-3fZbuGhwsADBd9ZQ" htmlUrl="https://www.youtube.com/@LawrenceSystems"/>
+    </outline>
+
+    <outline text="Creative tools" title="Creative tools">
+      <outline type="rss" text="Blender" xmlUrl="https://www.blender.org/feed/" htmlUrl="https://www.blender.org/news/"/>
+      <outline type="rss" text="Blender Developers Blog" xmlUrl="https://code.blender.org/feed/" htmlUrl="https://code.blender.org/"/>
+      <outline type="rss" text="Kdenlive" xmlUrl="https://kdenlive.org/news/index.xml" htmlUrl="https://kdenlive.org/news/"/>
+      <outline type="rss" text="Krita" xmlUrl="https://krita.org/en/index.xml" htmlUrl="https://krita.org/en/"/>
+      <outline type="rss" text="GIMP" xmlUrl="https://www.gimp.org/feeds/atom.xml" htmlUrl="https://www.gimp.org/news/"/>
+      <outline type="rss" text="Inkscape" xmlUrl="https://inkscape.org/news/feed/" htmlUrl="https://inkscape.org/news/"/>
+      <outline type="rss" text="OBS Studio Blog" xmlUrl="https://obsproject.com/blog/rss" htmlUrl="https://obsproject.com/blog"/>
+      <outline type="rss" text="No Film School" xmlUrl="https://nofilmschool.com/rss.xml" htmlUrl="https://nofilmschool.com/"/>
+      <outline type="rss" text="Frame.io Insider" xmlUrl="https://blog.frame.io/feed/" htmlUrl="https://blog.frame.io/"/>
+      <outline type="rss" text="Casey Faris: Resolve editing (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCdfDjoLF5L6lLuDCkJw0P3g" htmlUrl="https://www.youtube.com/@CaseyFaris"/>
+      <outline type="rss" text="Blender Guru (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCOKHwx1VCdgnxwbjyb9Iu1g" htmlUrl="https://www.youtube.com/@blenderguru"/>
+    </outline>
+
+    <outline text="Content creation" title="Content creation">
+      <outline type="rss" text="YouTube Official Blog" xmlUrl="https://blog.youtube/rss/" htmlUrl="https://blog.youtube/"/>
+      <outline type="rss" text="Creator Insider (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCGg-UqjRgzhYDPJMr-9HXCg" htmlUrl="https://www.youtube.com/@CreatorInsider"/>
+      <outline type="rss" text="Film Booth (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCSQ6ebJE6MTrEAN_P-L-fuA" htmlUrl="https://www.youtube.com/@FilmBooth"/>
+      <outline type="rss" text="Colin and Samir (YouTube)" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCamLstJyCa-t5gfZegxsFMw" htmlUrl="https://www.youtube.com/@ColinandSamir"/>
+      <outline type="rss" text="ICYMI (Lia Haberman)" xmlUrl="https://liahaberman.substack.com/feed" htmlUrl="https://liahaberman.substack.com/"/>
+      <outline type="rss" text="Tubefilter" xmlUrl="https://www.tubefilter.com/feed/" htmlUrl="https://www.tubefilter.com/"/>
+    </outline>
+
+    <outline text="Discovery" title="Discovery">
+      <outline type="rss" text="Show HN (100+ points)" xmlUrl="https://hnrss.org/show?points=100" htmlUrl="https://news.ycombinator.com/show"/>
+      <outline type="rss" text="Hacker News: Best" xmlUrl="https://hnrss.org/best" htmlUrl="https://news.ycombinator.com/best"/>
+      <outline type="rss" text="Lobsters" xmlUrl="https://lobste.rs/rss" htmlUrl="https://lobste.rs/"/>
+      <outline type="rss" text="Console.dev (devtools)" xmlUrl="https://console.dev/rss.xml" htmlUrl="https://console.dev/"/>
+      <outline type="rss" text="阮一峰：科技爱好者周刊" xmlUrl="https://www.ruanyifeng.com/blog/atom.xml" htmlUrl="https://www.ruanyifeng.com/blog/"/>
+      <outline type="rss" text="少数派" xmlUrl="https://sspai.com/feed" htmlUrl="https://sspai.com/"/>
+    </outline>
+
+    <outline text="Releases" title="Releases">
+      <outline type="rss" text="Nix" xmlUrl="https://github.com/NixOS/nix/releases.atom" htmlUrl="https://github.com/NixOS/nix/releases"/>
+      <outline type="rss" text="Home Manager" xmlUrl="https://github.com/nix-community/home-manager/releases.atom" htmlUrl="https://github.com/nix-community/home-manager/releases"/>
+      <outline type="rss" text="nh" xmlUrl="https://github.com/nix-community/nh/releases.atom" htmlUrl="https://github.com/nix-community/nh/releases"/>
+      <outline type="rss" text="niri" xmlUrl="https://github.com/niri-wm/niri/releases.atom" htmlUrl="https://github.com/niri-wm/niri/releases"/>
+      <outline type="rss" text="Noctalia" xmlUrl="https://github.com/noctalia-dev/noctalia-shell/releases.atom" htmlUrl="https://github.com/noctalia-dev/noctalia-shell/releases"/>
+      <outline type="rss" text="Ghostty" xmlUrl="https://github.com/ghostty-org/ghostty/releases.atom" htmlUrl="https://github.com/ghostty-org/ghostty/releases"/>
+      <outline type="rss" text="Kinoklip" xmlUrl="https://github.com/SeniorMatt/kinoklip/releases.atom" htmlUrl="https://github.com/SeniorMatt/kinoklip/releases"/>
+      <outline type="rss" text="Voxtype" xmlUrl="https://github.com/peteonrails/voxtype/releases.atom" htmlUrl="https://github.com/peteonrails/voxtype/releases"/>
+      <outline type="rss" text="OBS Studio" xmlUrl="https://github.com/obsproject/obs-studio/releases.atom" htmlUrl="https://github.com/obsproject/obs-studio/releases"/>
+      <outline type="rss" text="Audacity" xmlUrl="https://github.com/audacity/audacity/releases.atom" htmlUrl="https://github.com/audacity/audacity/releases"/>
+      <outline type="rss" text="Immich" xmlUrl="https://github.com/immich-app/immich/releases.atom" htmlUrl="https://github.com/immich-app/immich/releases"/>
+      <outline type="rss" text="Jellyfin" xmlUrl="https://github.com/jellyfin/jellyfin/releases.atom" htmlUrl="https://github.com/jellyfin/jellyfin/releases"/>
+      <outline type="rss" text="Paperless-ngx" xmlUrl="https://github.com/paperless-ngx/paperless-ngx/releases.atom" htmlUrl="https://github.com/paperless-ngx/paperless-ngx/releases"/>
+      <outline type="rss" text="Postiz" xmlUrl="https://github.com/gitroomhq/postiz-app/releases.atom" htmlUrl="https://github.com/gitroomhq/postiz-app/releases"/>
+      <outline type="rss" text="AdGuard Home" xmlUrl="https://github.com/AdguardTeam/AdGuardHome/releases.atom" htmlUrl="https://github.com/AdguardTeam/AdGuardHome/releases"/>
+      <outline type="rss" text="Caddy" xmlUrl="https://github.com/caddyserver/caddy/releases.atom" htmlUrl="https://github.com/caddyserver/caddy/releases"/>
+      <outline type="rss" text="Miniflux" xmlUrl="https://github.com/miniflux/v2/releases.atom" htmlUrl="https://github.com/miniflux/v2/releases"/>
+      <outline type="rss" text="Elixir" xmlUrl="https://github.com/elixir-lang/elixir/releases.atom" htmlUrl="https://github.com/elixir-lang/elixir/releases"/>
+      <outline type="rss" text="Phoenix" xmlUrl="https://github.com/phoenixframework/phoenix/releases.atom" htmlUrl="https://github.com/phoenixframework/phoenix/releases"/>
+      <outline type="rss" text="Phoenix LiveView" xmlUrl="https://github.com/phoenixframework/phoenix_live_view/releases.atom" htmlUrl="https://github.com/phoenixframework/phoenix_live_view/releases"/>
+      <outline type="rss" text="Ash" xmlUrl="https://github.com/ash-project/ash/releases.atom" htmlUrl="https://github.com/ash-project/ash/releases"/>
+      <outline type="rss" text="Hologram" xmlUrl="https://github.com/bartblast/hologram/releases.atom" htmlUrl="https://github.com/bartblast/hologram/releases"/>
+    </outline>
+  </body>
+</opml>
