@@ -3,7 +3,7 @@
 {
   # Every host: account, Nix, SSH, locale, and the services all machines run.
   flake.nixosModules.base =
-    { ... }:
+    { inputs, ... }:
     {
       imports = with config.flake.nixosModules; [
         unstableOverlay
@@ -13,7 +13,12 @@
         podman
         syncthing
         tailscale
+        inputs.uptrail.nixosModules.default
       ];
+
+      # Warn at rebuild when a fix an `uptrail` tag waits on has reached the
+      # lock, from uptrail.status.json (refreshed by the Acer's weekly check).
+      uptrail.flake = inputs.self;
 
       # Unfree packages are allowed everywhere (nix/overlays/unstable.nix allows them too).
       nixpkgs.config.allowUnfree = true;

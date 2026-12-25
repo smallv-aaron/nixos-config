@@ -425,11 +425,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798154319,
-        "narHash": "sha256-DjES4ZaK/SWK1nztQc0hwAMchbTi+ENMvbpFCHbv8H4=",
+        "lastModified": 1798174218,
+        "narHash": "sha256-+OlWZCzcu6J00kCU2Qz7IUbTo6pOFQgJ+xj/0SJDnt4=",
         "owner": "smallv-aaron",
         "repo": "uptrail",
-        "rev": "d2f093d43972afaac7bc49831d98b86ae7c4aa31",
+        "rev": "af549bb472c7c627da15337c70cc74ab72e999e9",
         "type": "github"
       },
       "original": {

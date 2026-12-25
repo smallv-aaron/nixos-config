@@ -4,7 +4,9 @@
 # `uptrail:` tags and uptrail.toml, and sends a desktop notification when an
 # upstream fix has landed (READY), is one `nix flake update` away (UPDATE),
 # or a tag couldn't be checked. Quiet otherwise. Full output:
-# `journalctl --user -u uptrail`.
+# `journalctl --user -u uptrail`. It also refreshes uptrail.status.json,
+# which makes every host's rebuild warn once a fix reaches the lock
+# (nix/roles/base.nix); commit it with the next config change.
 let
   uptrail = inputs.uptrail.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
@@ -14,7 +16,7 @@ let
     runtimeInputs = [ uptrail pkgs.nix pkgs.gh pkgs.libnotify pkgs.gnugrep pkgs.gawk ];
     text = ''
       config="$HOME/nixos-config"
-      out=$(uptrail check "$config") && code=0 || code=$?
+      out=$(uptrail check --write "$config") && code=0 || code=$?
       printf '%s\n' "$out"
       summary() { grep -E "^($1) " <<<"$out" | awk '{ print $1, $3 }' || true; }
       case $code in
