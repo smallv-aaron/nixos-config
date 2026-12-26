@@ -22,15 +22,27 @@
           # Weekly check for upstream fixes this config waits on.
           home-manager.users.smallv.imports = [ ../../../home/uptrail.nix ];
 
+          # AutoClip (long video to Shorts) for Claude Code. Its zero-key
+          # workflow lets Claude plan the clips, so no LLM key or local model
+          # is needed; transcription, cutting and rendering run here. uvx
+          # fetches the pinned release and a Python 3.11 into ~/.cache/uv
+          # (runs through nix-ld below); ffmpeg comes from PATH.
+          home-manager.users.smallv.programs.claude-code.mcpServers.autoclip = {
+            command = "${pkgs.uv}/bin/uvx";
+            args = [ "autoclip-mcp@1.8.3" ];
+          };
+
           # YouTube video production: screen recording, editing, media
-          # conversion, graphics, VoiceStudio for voice (TTS/dictation), and
-          # Kinoklip as a second editor. Uploading to the Chinese platforms
-          # is sau (services/sau.nix).
+          # conversion, graphics, VoiceStudio for voice (TTS/dictation),
+          # Kinoklip as a second editor (it makes subtitles locally), and
+          # auto-editor to cut silences from raw recordings. Uploading to the
+          # Chinese platforms is sau (services/sau.nix).
           programs.obs-studio.enable = true;
           environment.systemPackages = [
             pkgs.kdePackages.kdenlive
             inputs.kinoklip.packages.${pkgs.stdenv.hostPlatform.system}.default
             pkgs.ffmpeg
+            pkgs.auto-editor
             pkgs.inkscape
             inputs.voicestudio.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];

@@ -193,16 +193,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797680128,
-        "narHash": "sha256-EtENjlGEpniVRiMXBU7Hr/JQk4dx6lh8dIqcet7m+aQ=",
+        "lastModified": 1798132911,
+        "narHash": "sha256-yHQh68U+ulWqZ0Mk3YK/Jv5/eqMP6JkgN0LV3wPOhIo=",
         "owner": "SeniorMatt",
         "repo": "kinoklip",
-        "rev": "966f313a4765b3b2183924d3b0146baa65c4f771",
+        "rev": "10c33f25b6af1dae206ca907943a65272880c265",
         "type": "github"
       },
       "original": {
         "owner": "SeniorMatt",
-        "ref": "v1.17.3",
+        "ref": "v0.19.0",
         "repo": "kinoklip",
         "type": "github"
       }

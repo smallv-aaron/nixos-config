@@ -79,7 +79,7 @@
 
     # Kinoklip video editor (Acer). Keeps its own nixpkgs: the package is
     # built against its nixpkgs-unstable Qt 6 and FFmpeg.
-    kinoklip.url = "github:SeniorMatt/kinoklip/v1.17.3";
+    kinoklip.url = "github:SeniorMatt/kinoklip/v0.19.0";
 
     voxtype = {
       url = "github:peteonrails/voxtype/v1.3.2";
