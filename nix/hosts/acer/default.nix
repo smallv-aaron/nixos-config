@@ -19,10 +19,6 @@
           my.sshFrom = [ "lenovo" ];
           my.rustdeskDrm = true;
 
-          # Let smallv send files to the iPhone with Taildrop
-          # (tailscale file cp FILE iphone172:) without sudo.
-          services.tailscale.extraSetFlags = [ "--operator=smallv" ];
-
           # Weekly check for upstream fixes this config waits on.
           home-manager.users.smallv.imports = [ ../../../home/uptrail.nix ];
 
