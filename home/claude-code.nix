@@ -52,6 +52,7 @@ in
       context7 = "${inputs.claude-plugins-official}/external_plugins/context7";
       code-review = "${inputs.claude-plugins-official}/plugins/code-review";
       frontend-design = "${inputs.claude-plugins-official}/plugins/frontend-design";
+      rust-analyzer-lsp = "${inputs.claude-plugins-official}/plugins/rust-analyzer-lsp";
       phx = phxPlugin;
       ecto = "${inputs.claude-elixir-phoenix}/plugins/ecto";
       lv = "${inputs.claude-elixir-phoenix}/plugins/lv";
