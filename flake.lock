@@ -342,6 +342,22 @@
         "type": "github"
       }
     },
+    "openfilm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798764254,
+        "narHash": "sha256-DfuA6th9OZ/R/FN+s0KQTOKJLOPw8hyQobDjJzp4iNE=",
+        "owner": "openfilm",
+        "repo": "openfilm",
+        "rev": "7d295771dcc1e4b628934776b872602051dda321",
+        "type": "github"
+      },
+      "original": {
+        "owner": "openfilm",
+        "repo": "openfilm",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-elixir-phoenix": "claude-elixir-phoenix",
@@ -360,6 +376,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
+        "openfilm": "openfilm",
         "sops-nix": "sops-nix",
         "superpowers": "superpowers",
         "uptrail": "uptrail",

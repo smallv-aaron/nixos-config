@@ -58,6 +58,11 @@
       flake = false;
     };
 
+    openfilm = {
+      url = "github:openfilm/openfilm";
+      flake = false;
+    };
+
     hallmark = {
       url = "github:Nutlope/hallmark";
       flake = false;

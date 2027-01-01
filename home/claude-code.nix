@@ -65,6 +65,9 @@ in
 
     skills = {
       modern-web-guidance = "${inputs.modern-web-guidance}/skills/modern-web-guidance";
+      # Videos as web pages (motion graphics, animated diagrams). The skill
+      # only loads OpenFilm: it runs `npx -y openfilm@latest` when used.
+      openfilm = "${inputs.openfilm}/skills/openfilm";
     };
   };
 }

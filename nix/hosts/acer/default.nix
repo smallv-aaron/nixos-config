@@ -32,6 +32,15 @@
             args = [ "autoclip-mcp@1.8.3" ];
           };
 
+          # Kinoklip for Claude Code: its commands (project, clips, titles,
+          # markers, subtitles, render) as MCP tools, local stdio only. It
+          # edits project files; with Preferences > System > Local Control
+          # on, it edits the project open in the window instead.
+          home-manager.users.smallv.programs.claude-code.mcpServers.kinoklip = {
+            command = "${inputs.kinoklip.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/kinoklip";
+            args = [ "mcp" ];
+          };
+
           # YouTube video production: screen recording, editing, media
           # conversion, graphics, VoiceStudio for voice (TTS/dictation),
           # Kinoklip as a second editor (it makes subtitles locally), and
