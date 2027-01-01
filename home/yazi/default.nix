@@ -100,6 +100,16 @@
           mime = "application/pdf";
           use = "zathura";
         }
+        # Subtitles are text, but their mime types (application/x-subrip, ...)
+        # miss yazi's text/* rule and fall through to xdg-open. Edit them in
+        # $EDITOR (nvim) instead.
+        {
+          url = "*.{srt,vtt,ass,ssa}";
+          use = [
+            "edit"
+            "reveal"
+          ];
+        }
       ];
     };
 
